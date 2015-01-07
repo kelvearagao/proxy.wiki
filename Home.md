@@ -6,6 +6,15 @@
 3. Webmin
 4. isc-dhcp-server
 
+## Instalação do squid3
+1. apt-get update
+2. apt-get install squid3
+
+## 
+
+
+
+
 
 
 
