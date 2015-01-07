@@ -1,7 +1,5 @@
 # Instalação do proxy no ubuntu 14.04 server
 
-***
-
 ## Programas a serem instalados
 1. Squid3
 2. Sarg
