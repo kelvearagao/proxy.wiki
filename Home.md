@@ -15,7 +15,7 @@ apt-get install apache2
 apt-get install sarg
 
 ## Instalação do Webmin
-echo "deb http://download.webmin.com/download/repository sarge contrib" | sudo tee -a /etc/apt/sources.list
+>echo "deb http://download.webmin.com/download/repository sarge contrib" | sudo tee -a /etc/apt/sources.list
 
 ou
 
