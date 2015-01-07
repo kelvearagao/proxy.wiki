@@ -39,6 +39,9 @@ e executa os seguintes comandos:
     sudo apt-get install isc-dhcp-server
 
 
+## Links recomendados
+    http://www.hardware.com.br/livros/linux-redes/compartilhando.html
+
 
 
 
