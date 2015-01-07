@@ -11,36 +11,27 @@
     apt-get install squid3
 
 ## Instalação do Sarg
-> apt-get install apache2
->
-> apt-get install sarg
+    apt-get install apache2
+    apt-get install sarg
 
 ## Instalação do Webmin
->echo "deb http://download.webmin.com/download/repository sarge contrib" | sudo tee -a /etc/apt/sources.list
->
->echo "deb http://webmin.mirror.somersettechsolutions.co.uk/repository sarge contrib" | sudo tee -a /etc/apt/sources.list
->
->wget http://www.webmin.com/jcameron-key.asc
->
->sudo apt-key add jcameron-key.asc
->
->sudo apt-get update
->
->sudo apt-get install webmin
+    echo "deb http://download.webmin.com/download/repository sarge contrib" | sudo tee -a /etc/apt/sources.list
+    echo "deb http://webmin.mirror.somersettechsolutions.co.uk/repository sarge contrib" | sudo tee -a /etc/apt/sources.list
+    wget http://www.webmin.com/jcameron-key.asc
+    sudo apt-key add jcameron-key.asc
+    sudo apt-get update
+    sudo apt-get install webmin
 
 ou
 
 adiciona em /etc/apt/sources.list:
->deb http://download.webmin.com/download/repository sarge contrib
+    deb http://download.webmin.com/download/repository sarge contrib
 
 e executa os seguinte comando:
->aptitude update
->
->wget -q http://www.webmin.com/jcameron-key.asc
->
->apt-key add jcameron-key.asc 
->
->aptitude install webmin 
+    aptitude update
+    wget -q http://www.webmin.com/jcameron-key.asc
+    apt-key add jcameron-key.asc 
+    aptitude install webmin 
 
 
 
