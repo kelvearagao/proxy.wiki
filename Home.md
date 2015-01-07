@@ -7,9 +7,8 @@
 4. isc-dhcp-server
 
 ## Instalação do squid3
->apt-get update
->
->apt-get install squid3
+    apt-get update
+    apt-get install squid3
 
 ## Instalação do Sarg
 > apt-get install apache2
