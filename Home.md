@@ -56,6 +56,8 @@ Realiza as seguintes modificações:
 ## Selecionar a interface lan
     vim /etc/default/isc-dhcp-server
 
+
+
     INTERFACES="eth1"
 
 ## Configurar
