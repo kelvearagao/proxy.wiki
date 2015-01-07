@@ -7,12 +7,14 @@
 4. isc-dhcp-server
 
 ## Instalação do squid3
-1. apt-get update
-2. apt-get install squid3
+>apt-get update
+>
+>apt-get install squid3
 
 ## Instalação do Sarg
-apt-get install apache2
-apt-get install sarg
+> apt-get install apache2
+>
+> apt-get install sarg
 
 ## Instalação do Webmin
 >echo "deb http://download.webmin.com/download/repository sarge contrib" | sudo tee -a /etc/apt/sources.list
