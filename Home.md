@@ -25,9 +25,11 @@
 ou
 
 adiciona em /etc/apt/sources.list:
+
     deb http://download.webmin.com/download/repository sarge contrib
 
 e executa os seguinte comando:
+
     aptitude update
     wget -q http://www.webmin.com/jcameron-key.asc
     apt-key add jcameron-key.asc 
