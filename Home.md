@@ -35,6 +35,8 @@ e executa os seguintes comandos:
     apt-key add jcameron-key.asc 
     aptitude install webmin 
 
+## Instalação do isc-dhcp-server
+    sudo apt-get install isc-dhcp-server
 
 
 
