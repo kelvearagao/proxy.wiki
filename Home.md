@@ -1,10 +1,10 @@
 # Instalação do proxy no ubuntu 14.04 server
 
 ## Programas instalados
-Squid3
-Sarg
-Webmin
-isc-dhcp-server
+1. Squid3
+2. Sarg
+3. Webmin
+4. isc-dhcp-server
 
 
 
