@@ -37,10 +37,36 @@ e executa os seguintes comandos:
 
 ## Instalação do isc-dhcp-server
     sudo apt-get install isc-dhcp-server
+    vim /etc/dhcp/dhcpd.conf
 
+Realiza as seguintes modificações:
 
+## Definir as interfaces wan e lan
+    vim /etc/network/interfaces
+
+## Adicionar as seguintes modificações:
+    auto eth0
+    iface eth0 inet dhcp
+
+    auto eth1
+    iface eth1 inet static
+    address 192.168.10.1
+    netmask 255.255.255.0
+
+## Selecionar a interface lan
+    vim /etc/default/isc-dhcp-server
+
+    INTERFACES="eth1"
+
+## Configurar
+
+    
+   
 ## Links recomendados
     http://www.hardware.com.br/livros/linux-redes/compartilhando.html
+    http://www.vivaolinux.com.br/dica/Proxy-Autenticado-Atualizacao-automatica-do-Microsoft-Security-Essentials-e-Windows-Update
+    http://wiki.squid-cache.org/SquidFaq/WindowsUpdate
+
 
 
 
