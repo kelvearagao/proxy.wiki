@@ -102,7 +102,7 @@ Adicionar as seguintes modificações:
     address 192.168.10.1
     netmask 255.255.255.0
 
-## Selecionar a interface lanudo
+## Selecionar a interface lan
     vim /etc/default/isc-dhcp-server
 
 Adicionar a seguinte modificação
