@@ -100,105 +100,36 @@ Adicionar as seguintes modificações
     vim /home/firewall
 
 Adiciona as seguintes configurações:
-#!/bin/bash 
-################### # DECLARANDO VARIÁVEIS # ################### 
-# Interface de rede que recebe a internet 
-IFACE_WEB="eth0" 
 
-# Interface de rede ligada a rede interna 
-IFACE_LAN="eth1" 
-# Rede interna 
-REDE_INTERNA="10.0.0.0/24" 
+    #!/bin/bash
+    echo "Inicializando o servico de firewall"
+    INTERNET=p1p1
 
-# Esta função limpa todas as regras e libera todos os acessos, 
-# caso necessite de redirecionamentos (NAT) 
-# Favor incluir as linhas referentes a nat, que não está incluso neste exemplo 
-# Cria a função 
-function stop() { 
-# Limpa todas as regras 
-iptables -F 
-iptables -t nat -F 
-iptables -t mangle -F 
-# Coloca as políticas padrões como ACCEPT, liberando todo e qualquer acesso 
-iptables -A INPUT -P ACCEPT 
-iptables -A OUTPUT -P ACCEPT 
-iptables -A FORWARD -P ACCEPT 
-# Habilita o roteamento no kernel # 
-echo 1 > /proc/sys/net/ipv4/ip_forward 
-# Compartilha a internet iptables -t nat -A POSTROUTING -o $IFACE_WEB -j MASQUERADE 
-# Fecha a função 
-} 
+    #input controla o acesso no firewall
+    #output controla o acesso que sai do firewall
+    #forward controla o acesso que passa pelo firewall para uma máquina ou rede que nao seja o firewall
+    iptables -P INPUT ACCEPT
+    iptables -P OUTPUT ACCEPT
+    iptables -P FORWARD ACCEPT
+    iptables -F
+    iptables -t nat -F
 
-# FUNÇÃO START # 
-# Esta função tem por finalidade setar as regras a fim de realizar as liberações, 
-# pois trabalharemos com # # as políticas do iptables como DROP # 
-# Cria a função function start () { 
-# Limpa as regras criadas anteriormente # 
-# Limpa a tabela filter 
-iptables -F 
-# Limpa a tabela nat 
-iptables -t nat -F 
-# Limpa a tabela mangle 
-iptables -t mangle -F 
-# Coloca as políticas padrões como DROP, ou seja nenhum acesso foi liberado # 
-iptables -P INPUT DROP 
-iptables -P OUTPUT DROP 
-iptables -P FORWARD DROP 
-# Carrega módulos # 
-# Em alguns casos esses módulos serão úteis, realize uma pesquisa sobre cada um # 
-/sbin/modprobe ip_tables 
-/sbin/modprobe iptable_filter 
-/sbin/modprobe ip_conntrack 
-/sbin/modprobe ip_conntrack_ftp 
-/sbin/modprobe nf_conntrack_ipv4 
-/sbin/modprobe ip_nat_ftp 
-/sbin/modprobe ipt_MASQUERADE 
-/sbin/modprobe iptable_mangle 
-/sbin/modprobe iptable_nat 
-/sbin/modprobe nf_nat 
-/sbin/modprobe nf_conntrack 
-/sbin/modprobe x_tables 
-/sbin/modprobe nf_nat_pptp 
-# Habilita o roteamento no kernel # 
-echo 1 > /proc/sys/net/ipv4/ip_forward 
-# Compartilha a internet 
-iptables -t nat -A POSTROUTING -o $IFACE_WEB -j MASQUERADE 
-############# # REGRAS DE NAT # ############# 
-# Acesso remoto via RDP para um host RWindows 
-iptables -t nat -A PREROUTING -i $IFACE_WEB -p tcp --dport 3389 -j REDIRECT --to 10.0.0.2:3389 ############### # REGRAS DE INPUT # ############### 
-# Libera o squid a partir da rede interna 
-iptables -A INPUT -p tcp --dport 3128 -s $LAN -j ACCEPT 
-# Libera SSH Apenas para a rede interna 
-iptables -A INPUT -p tcp --dport 22 -s $LAN -j ACCEPT 
-################ # REGRAS DE OUTPUT # ################ 
-# Libera as portas 80 e 443 apenas para localhost 
-iptables -A OUTPUT -p tcp -m multiport --dports 80,443 -j ACCEPT 
-# Libera DNS apenas para localhost 
-iptables -A OUTPUT -p tcp --dport 53 -j ACCEPT 
-iptables -A OUTPUT -p udp --dport 53 -j ACCEPT 
-# Libera FTP para localhost (muito útil para o apt-get, yum, etc) 
-iptables -A OUTPUT -p tcp -m multiport --dports 20,21 -j ACCEPT 
-iptables -A OUTPUT -p udp -m multiport --dports 20,21 -j ACCEPT 
-################# # REGRAS DE FORWARD # ################# 
-# Libera o acesso a clientes de email, pop e smtp 
-iptables -A FORWARD -p tcp -m multiport --dports 25,110 -j ACCEPT 
-# Fecha a função } 
-# FIM DA FUNÇÃO START # 
-############################ # CRIANDO OS PARÂMETROS DO SCRIPT # ############################ 
-#Aqui serão definidos os parâmetros: 
-# start = Ativa todas as regras, realizando os bloqueios e liberações 
-# stop = Limpa todoas as regras, "libera geral" ;-) 
-#restart = Carrega novas regras inseridas posteriormente 
+    echo 1 > /proc/sys/net/ipv4/ip_forward
 
-case $1 
-in start) start ;; 
-stop) stop ;; 
-restart) 
-stop start ;; *) 
+    #bloqueia portas
+    iptables -A FORWARD -p -tcp --dport 80 -j REJECT
+    iptables -A FORWARD -p -tcp --dport 8080 -j REJECT
+    iptables -A FORWARD -p -tcp --dport 443 -j REJECT
 
-echo "Erro, utilize os seguintes parâmetros: start | stop | restart" exit 0 ;; esac 
-# FIM DO SCRIPT DE FIREWALL #
+    #lendo arquivo /home/allow.txt para liberacao de enderecos de IP especificos
+    for AP in $(cat /home/allow.txt); do
+    iptables -I FORWARD -p tcp -s $AP --dport 80 -j ACCEPT
+    iptables -I FORWARD -p tcp -s $AP --dport 8080 -j ACCEPT
+    iptables -I FORWARD -p tcp -s $AP --dport 443 -j ACCEPT
+    done
 
+    #compartilha conexao
+    iptables -d nat -A POSTROUNTING -o $INTERNET -j MASQUERADE
     
    
 ## Links recomendados
