@@ -9,6 +9,34 @@
 ## Instalação do squid3
     apt-get update
     apt-get install squid3
+    vim /etc/squid3/squid.conf
+
+Adicionar as seguintes configurações:
+    
+    # responsável pela autenticação
+    auth_param basic program /usr/lib/squid3/basic_ncsa_auth /etc/squid3/passwd      
+    auth_param basic children 5 startup=5 idle=1
+    auth_param basic realm Squid proxy-caching web server                            
+    auth_param basic credentialsttl 2 hours
+
+    # Only allow cachemgr access from localhost                                     
+    http_access allow localhost manager                                              
+    http_access deny manager
+
+    acl autenticados proxy_auth REQUIRED
+
+    acl url_blocked_users_ti url_regex -i "/etc/squid3/url_blocked_users_ti.txt"
+    acl url_allow_users_co url_regex -i "/etc/squid3/url_blocked_users_co.txt"
+    acl users_di proxy_auth "/etc/squid3/users_di.txt"
+    acl users_ti proxy_auth "/etc/squid3/users_ti.txt"                               
+    acl users_co proxy_auth "/etc/squid3/users_co.txt"
+    
+    http_access deny url_blocked_users_ti users_ti                                   
+    http_access deny !url_allow_users_co users_co
+    http_access allow users_co
+    http_access allow autenticados                                                   
+    http_access allow localhost                                                      
+    http_access allow all
 
 ## Instalação do Sarg
     apt-get install apache2
