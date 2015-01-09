@@ -89,7 +89,7 @@ Realiza as seguintes modificações:
         option broadcast-address 192.168.10.255;
     }
 
-## Definir as interfaces wan e lan
+Definir as interfaces wan e lan
     vim /etc/network/interfaces
 
 Adicionar as seguintes modificações:
@@ -102,14 +102,14 @@ Adicionar as seguintes modificações:
     address 192.168.10.1
     netmask 255.255.255.0
 
-## Selecionar a interface lan
+Selecionar a interface lan
     vim /etc/default/isc-dhcp-server
 
 Adicionar a seguinte modificação
 
     INTERFACES="eth1"
 
-## Configurar a subnet
+Configurar a subnet
     vim /etc/dhcp/dhcpd.conf
 
 Adicionar as seguintes modificações
@@ -133,7 +133,7 @@ Adicionar as seguintes modificações
         #}
     }
 
-## configurar firewall
+## Configurar firewall
     vim /home/firewall
 
 Adiciona as seguintes configurações:
