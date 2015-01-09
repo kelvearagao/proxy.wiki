@@ -78,6 +78,7 @@ Adicionar a seguinte modificação
     vim /etc/dhcp/dhcpd.conf
 
 Adicionar as seguintes modificações
+
     subnet  192.168.10.0 netmask 255.255.255.0 {
 
         option routers                  192.168.10.1;
