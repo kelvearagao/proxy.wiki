@@ -57,7 +57,8 @@ Realiza as seguintes modificações:
 ## Definir as interfaces wan e lan
     vim /etc/network/interfaces
 
-## Adicionar as seguintes modificações:
+Adicionar as seguintes modificações:
+
     auto eth0
     iface eth0 inet dhcp
 
