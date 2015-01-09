@@ -90,6 +90,7 @@ Realiza as seguintes modificações:
     }
 
 Definir as interfaces wan e lan
+
     vim /etc/network/interfaces
 
 Adicionar as seguintes modificações:
@@ -103,6 +104,7 @@ Adicionar as seguintes modificações:
     netmask 255.255.255.0
 
 Selecionar a interface lan
+
     vim /etc/default/isc-dhcp-server
 
 Adicionar a seguinte modificação
@@ -110,6 +112,7 @@ Adicionar a seguinte modificação
     INTERFACES="eth1"
 
 Configurar a subnet
+
     vim /etc/dhcp/dhcpd.conf
 
 Adicionar as seguintes modificações
