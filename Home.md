@@ -16,7 +16,7 @@ Adicionar as seguintes configurações:
     # responsável pela autenticação
     auth_param basic program /usr/lib/squid3/basic_ncsa_auth /etc/squid3/passwd      
     auth_param basic children 5 startup=5 idle=1
-    auth_param basic realm Squid proxy-caching web server                            
+    auth_param basic realm Squid proxy-caching web server
     auth_param basic credentialsttl 2 hours
 
     # Only allow cachemgr access from localhost                                     
@@ -41,6 +41,13 @@ Adicionar as seguintes configurações:
 ## Instalação do Sarg
     apt-get install apache2
     apt-get install sarg
+    vim /etc/sarg/sarg.conf
+
+adicionar as seguintes configurações:
+
+     access_log /var/log/squid3/access.log
+     output_dir /var/www/html/squid-reports
+     resolve_ip yes
 
 ## Instalação do Webmin
     echo "deb http://download.webmin.com/download/repository sarge contrib" | sudo tee -a /etc/apt/sources.list
