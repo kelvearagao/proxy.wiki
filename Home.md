@@ -178,6 +178,7 @@ Adiciona as seguintes configurações:
     http://wiki.squid-cache.org/SquidFaq/WindowsUpdate
     http://www.vivaolinux.com.br/artigo/Como-configurar-um-IPTABLES-simples-e-seguro-no-Slackware
     http://www.vivaolinux.com.br/artigo/Squid-+-Iptables-Combinacao-Infalivel?pagina=3
+    http://www.hardware.com.br/comunidade/atualizacoes-configurando/1125246/
 
 
 
